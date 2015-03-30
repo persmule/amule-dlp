@@ -909,6 +909,10 @@ public:
 	bool WantsStreamObfuscation() const;
 
 	bool HasDisabledSharedFiles() const { return m_fNoViewSharedFiles; }
+#ifdef AMULE_DLP
+	//Dynamic Leecher Protection - Bill Lee
+	bool HasNonOfficialOpCodes() const { return dlp_nonofficialopcodes; }
+#endif
 
 private:
 	// Sends OP_MESSAGE on the open connection, without SendChatMessage()'s chat bookkeeping.
@@ -1197,6 +1201,10 @@ private:
 	   disconnected once checked. */
 #ifdef __DEBUG__
 	wxString connection_reason;
+#endif
+
+#ifdef AMULE_DLP
+	bool dlp_nonofficialopcodes; //Dynamic Leecher Protect - Bill Lee
 #endif
 };
 

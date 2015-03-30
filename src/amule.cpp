@@ -139,6 +139,10 @@
 // Core GeoIP resolver -- headless, now compiled into the daemon too (#439/#440),
 // so its header must be visible outside the GUI-only include block below.
 #include "IP2Country.h"
+//Dynamic Leecher Protection - Bill Lee
+#ifdef AMULE_DLP
+#include "DLP.h"
+#endif
 
 #ifndef AMULE_DAEMON
 #ifdef __WXMAC__
@@ -1007,6 +1011,11 @@ bool CamuleApp::OnInit()
 	ipfilter = new CIPFilter();
 #ifdef AMULE_SHOW_SPLASH
 	const wxLongLong filterDoneAt = wxGetUTCTimeMillis();
+#endif
+
+//DLP initialization - Bill Lee
+#ifdef AMULE_DLP
+	theDLP = new DLP();
 #endif
 
 	// Creates all needed listening sockets
@@ -4011,3 +4020,8 @@ const ECSRP::Verifier &CamuleApp::GetEcTokenVerifier(uint8_t credential)
 		verifier = m_ecDummyTokenVerifier;
 	return verifier;
 }
+
+//Dynamic Leech Protect - Bill Lee
+#ifdef AMULE_DLP
+DLP* theDLP;
+#endif
